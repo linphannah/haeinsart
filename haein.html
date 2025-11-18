@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+    <head>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@300&family=TASA+Orbiter:wght@400..800&family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Art Portfolio</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+          font-family: "TASA Orbiter", sans-serif;
+                font-weight: 400;
+                line-height: 1.6;
+                color: black;
+                background-color: white;
+                font-weight: 300;
+                 padding-top: 60px;
+                  overflow-x: hidden;
+            }
+
+.ticker {
+  position: fixed;
+  bottom: 20px;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  opacity: 0;
+  animation: fadeInTicker 5s forwards;
+}
+
+@keyframes fadeInTicker {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.ticker__move {
+  display: flex;
+  width: max-content;
+  animation: scroll 60s linear infinite;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.ticker__move span {
+  white-space: nowrap;
+  margin-right: .5rem;
+}
+
+            
+            /* Navigation */
+           nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    z-index: 1000;
+    padding: 1rem 0;
+               
+}
+
+         nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding-left: 2rem;
+}
+            nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 400;
+    font-size: 1rem;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    background: white;
+    border: 1px solid #333;
+}
+
+nav a:hover {
+    background: #333;
+    color: white;
+}
+            /* Hero Section */
+            .hero {
+                height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                color: white;
+                font-weight: 400;
+                margin-top: 0;
+                position: relative;
+            }
+.hero-portfolio {
+    position: absolute;
+    top: 0.25rem;
+ left: 1rem;
+    font-size: 17rem;
+    font-weight: 700;
+    letter-spacing: 0.5rem;
+    color: black;
+    text-transform: uppercase;
+    animation: fadeInUp 1s ease 0.5s backwards;
+    pointer-events: none;
+}
+           .hero h1 {
+    position: absolute;
+  top: 25rem;
+    right: 2rem;
+    font-size: 2rem;
+    color: black;
+    font-weight: 500;
+    margin-bottom: 0;
+    animation: fadeInUp 1s ease 1s backwards;
+}
+            .hero p {
+    font-size: 1.5rem;
+    font-weight: 420;
+    animation: fadeInUp 1s ease 1s backwards;
+}
+
+            /* Sections */
+            section {
+                padding: 5rem 2rem;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            #art,
+            #architecture,
+            #contact {
+                display: none;
+            }
+
+            section h2 {
+                font-size: 3rem;
+                    font-weight: 500;
+                letter-spacing: .25rem;
+                margin-bottom: 2rem;
+                text-align: center;
+                color: black;
+                
+            }
+
+            /* Art Section */
+            .art-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+                width: 100%;
+            }
+            .art-item {
+                background: white;
+                border-radius: 0;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                transition:
+                    transform 0.3s,
+                    box-shadow 0.3s;
+                cursor: pointer;
+                width: 100%;
+            }
+
+            .art-item:hover {
+                transform: translateY(-10px);
+            }
+            .art-item-image {
+                width: 100%;
+                aspect-ratio: 1 / 1;
+                background: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 3rem;
+                color: white;
+            }
+
+            .art-item-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            /* Architecture Section */
+            .architecture-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 2rem;
+            }
+
+            .architecture-item {
+                background: white;
+                border-radius: 0;
+                overflow: hidden;
+                transition: transform 0.3s;
+                cursor: pointer;
+            }
+
+            .architecture-item:hover {
+                transform: scale(1.05);
+            }
+
+            .architecture-item-image {
+                width: 100%;
+                height: 300px;
+                position: relative;
+            }
+
+            .architecture-item-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .arch-label {
+                position: absolute;
+                bottom: 10px;
+                right: 10px;
+                color: white;
+                font-size: 1.5rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-weight: 500;
+            }
+
+            /* Contact Section */
+            #contact {
+                background-color: white;
+                color: black;
+            }
+
+            #contact h2 {
+                color: black;
+            }
+
+            .contact-container {
+                margin: 0 auto;
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 0.5rem;
+                font-weight: 500;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                width: 100%;
+                padding: 0.75rem;
+                border: 1px solid #ddd;
+                border-radius: 0;
+                font-size: 1rem;
+                font-family: inherit;
+            }
+
+            .form-group textarea {
+                resize: vertical;
+                min-height: 150px;
+            }
+
+            .submit-btn {
+                background-color: dimgrey;
+                color: white;
+                padding: 1rem 3rem;
+                border: none;
+                border-radius: 0;
+                font-size: 1.1rem;
+                cursor: pointer;
+                transition: background-color 0.3s;
+                width: 100%;
+            }
+
+            .submit-btn:hover {
+                background-color: grey;
+            }
+
+            .contact-info {
+                margin-top: 3rem;
+                text-align: center;
+            }
+
+            .contact-info p {
+                margin: 0.5rem 0;
+                font-size: 1.1rem;
+            }
+
+            /* Modal */
+            .modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.8);
+                z-index: 2000;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .modal-content {
+                background: white;
+                padding: 2rem;
+                border-radius: 0;
+                max-width: 1000px;
+                max-height: 90vh;
+                overflow-y: auto;
+                text-align: center;
+                position: relative;
+            }
+
+            .modal-content h3 {
+                margin-bottom: 1rem;
+                color: #2c3e50;
+            }
+
+            .nav-arrow {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                background: rgba(255, 255, 255, 0.9);
+                border: none;
+                font-size: 2rem;
+                cursor: pointer;
+                padding: 0.5rem 1rem;
+                z-index: 10;
+                transition: background 0.3s;
+            }
+
+            .nav-arrow:hover {
+                background: white;
+            }
+
+            .nav-arrow-left {
+                left: 10px;
+            }
+
+            .nav-arrow-right {
+                right: 10px;
+            }
+
+            /* Animations */
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+    
+            /* Fade in animation for sections */
+            .fade-in {
+                animation: fadeIn 0.8s ease forwards;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                .hero h1 {
+                    font-size: 2.5rem;
+                }
+
+                .hero p {
+                    font-size: 1.2rem;
+                }
+
+                section h2 {
+                    font-size: 2rem;
+                }
+
+                nav ul {
+                    gap: 1rem;
+                }
+
+                nav a {
+                    font-size: 0.9rem;
+                }
+
+                .art-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation -->
+    <nav>
+    <ul>
+        <li><a href="#art" class="nav-link">art</a></li>
+        <li><a href="#architecture" class="nav-link">architecture</a></li>
+        <li><a href="#contact" class="nav-link">contact</a></li>
+    </ul>
+</nav>
+        <!-- Hero Section -->
+  
+<div class="hero">
+    <div>
+        <h1>HANNAH LIN</h1>
+    </div>
+    <div class="hero-portfolio">PORTFOLIO</div>
+</div>
+<div class="ticker">
+  <div class="ticker__move">
+    <span>HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN</span>
+    <span>HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN</span>
+    <span>HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN</span>
+    <span>HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN</span>
+    <span>HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN</span>
+    <span>HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN</span>
+    <span>HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN  HANNAH LIN</span>
+  </div>
+</div>
+
+
+        <!-- Art Section -->
+        <section id="art">
+            <h2>ART</h2>
+
+            <h3 style="font-size: 1.5rem; margin-bottom: 2rem; color: black; font-weight: 400; text-align: center;">
+                ARCHITECTURAL STUDIES
+            </h3>
+            <div class="art-grid">
+                <div class="art-item" onclick="showArtDetails('arch.8png.png')">
+                    <div class="art-item-image">
+                        <img src="arch.8png.png" alt="Architectural Study 1" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('arch6.jpg')">
+                    <div class="art-item-image">
+                        <img src="arch6.jpg" alt="Architectural Study 2" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('arch5.jpg')">
+                    <div class="art-item-image">
+                        <img src="arch5.jpg" alt="Architectural Study 3" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('arch9.png')">
+                    <div class="art-item-image">
+                        <img src="arch9.png" alt="Architectural Study 4" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('arch1.png')">
+                    <div class="art-item-image">
+                        <img src="arch1.png" alt="Architectural Study 5" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('arch3.jpg')">
+                    <div class="art-item-image">
+                        <img src="arch3.jpg" alt="Architectural Study 6" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('arch8.png')">
+                    <div class="art-item-image">
+                        <img src="arch8.png" alt="Architectural Study 7" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('arch4.jpg')">
+                    <div class="art-item-image">
+                        <img src="arch4.jpg" alt="Architectural Study 8" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('arch7.png')">
+                    <div class="art-item-image">
+                        <img src="arch7.png" alt="Architectural Study 9" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('arch10.png')">
+                    <div class="art-item-image">
+                        <img src="arch10.png" alt="Architectural Study 10" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('arch11.png')">
+                    <div class="art-item-image">
+                        <img src="arch11.png" alt="Architectural Study 11" />
+                    </div>
+                </div>
+            </div>
+
+             <h3 style="font-size: 1.5rem; margin-top:3rem; margin-bottom: 2rem; color: black; font-weight: 400; text-align: center; ">
+                DIGITAL DRAWINGS
+            </h3>
+            <div class="art-grid">
+                <div class="art-item" onclick="showArtDetails('robo1.png')">
+                    <div class="art-item-image">
+                        <img src="robo1.png" alt="Architectural Study Draw" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('robo3.png')">
+                    <div class="art-item-image">
+                        <img src="robo3.png" alt="Architectural Study Draw" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('robo2.png')">
+                    <div class="art-item-image">
+                        <img src="robo2.png" alt="Architectural Study Draw" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('dig2.png')">
+                    <div class="art-item-image">
+                        <img src="dig2.png" alt="Architectural Study Draw" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('dig3.png')">
+                    <div class="art-item-image">
+                        <img src="dig3.png" alt="Architectural Study Draw" />
+                    </div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('dig4.png')">
+                    <div class="art-item-image">
+                        <img src="dig4.png" alt="Architectural Study Draw" />
+                    </div>
+                </div>
+            </div>
+
+             <h3 style="font-size: 1.5rem; margin-top:3rem; margin-bottom: 2rem; color: black; font-weight: 400; text-align: center;">
+                SKETCHBOOK
+            </h3>
+            <div class="art-grid">
+                <div class="art-item" onclick="showArtDetails('sketch6.jpg')">
+                    <div class="art-item-image"><img src="sketch6.jpg" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch3.jpg')">
+                    <div class="art-item-image"><img src="sketch3.jpg" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch4.jpg')">
+                    <div class="art-item-image"><img src="sketch4.jpg" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch7.JPG')">
+                    <div class="art-item-image"><img src="sketch7.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch34.JPG')">
+                    <div class="art-item-image"><img src="sketch34.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch13.jpg')">
+                    <div class="art-item-image"><img src="sketch13.jpg" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch18.JPG')">
+                    <div class="art-item-image"><img src="sketch18.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch5.jpg')">
+                    <div class="art-item-image"><img src="sketch5.jpg" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch1.jpg')">
+                    <div class="art-item-image"><img src="sketch1.jpg" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch8.jpg')">
+                    <div class="art-item-image"><img src="sketch8.jpg" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch26.JPG')">
+                    <div class="art-item-image"><img src="sketch26.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch21.JPG')">
+                    <div class="art-item-image"><img src="sketch21.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch24.JPG')">
+                    <div class="art-item-image"><img src="sketch24.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch11.jpg')">
+                    <div class="art-item-image"><img src="sketch11.jpg" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch10.JPG')">
+                    <div class="art-item-image"><img src="sketch10.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch9.JPG')">
+                    <div class="art-item-image"><img src="sketch9.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch16.JPG')">
+                    <div class="art-item-image"><img src="sketch16.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch23.JPG')">
+                    <div class="art-item-image"><img src="sketch23.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch28.JPG')">
+                    <div class="art-item-image"><img src="sketch28.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch38.JPG')">
+                    <div class="art-item-image"><img src="sketch38.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch37.JPG')">
+                    <div class="art-item-image"><img src="sketch37.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch33.JPG')">
+                    <div class="art-item-image"><img src="sketch33.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch14.JPG')">
+                    <div class="art-item-image"><img src="sketch14.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch15.JPG')">
+                    <div class="art-item-image"><img src="sketch15.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch17.JPG')">
+                    <div class="art-item-image"><img src="sketch17.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch22.JPG')">
+                    <div class="art-item-image"><img src="sketch22.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch29.JPG')">
+                    <div class="art-item-image"><img src="sketch29.JPG" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch31.jpg')">
+                    <div class="art-item-image"><img src="sketch31.jpg" alt="Drawing" /></div>
+                </div>
+                <div class="art-item" onclick="showArtDetails('sketch40.JPG')">
+                    <div class="art-item-image"><img src="sketch40.JPG" alt="Drawing" /></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture">
+            <h2>ARCHITECTURE PROJECTS</h2>
+            <div class="architecture-grid">
+                <div class="architecture-item" onclick="showArchProject('project1')">
+                    <div class="architecture-item-image">
+                        <img src="woodview1.png" alt="woodview lane">
+                        <div class="arch-label">woodview lane</div>
+                    </div>
+                </div>
+
+                <div class="architecture-item" onclick="showArchProject('project2')">
+                    <div class="architecture-item-image">
+                        <img src="thirdsmod5.PNG" alt="magnetic thirds">
+                        <div class="arch-label">magnetic thirds</div>
+                    </div>
+                </div>
+
+                <div class="architecture-item" onclick="showArchProject('project3')">
+                    <div class="architecture-item-image">
+                        <img src="sudokuart3.jpg" alt="sudoku squared">
+                        <div class="arch-label">sudoku squared</div>
+                    </div>
+                </div>
+
+                <div class="architecture-item" onclick="showArchProject('project4')">
+                    <div class="architecture-item-image">
+                        <img src="minicube2.PNG" alt="mini cube">
+                        <div class="arch-label">mini cube</div>
+                    </div>
+                </div>
+
+                <div class="architecture-item" onclick="showArchProject('project5')">
+                    <div class="architecture-item-image">
+                        <img src="gardenmodel.jpg" alt="reed college garden redesign">
+                        <div class="arch-label">garden + tea house</div>
+                    </div>
+                </div>
+
+                <div class="architecture-item" onclick="showArchProject('project6')">
+                    <div class="architecture-item-image">
+                        <img src="berkmod5.png" alt="nested figure">
+                        <div class="arch-label">nested figure</div>
+                    </div>
+                </div>
+
+                <div class="architecture-item" onclick="showArchProject('project7')">
+                    <div class="architecture-item-image">
+                        <img src="lamp1.png" alt="skewed lamp">
+                        <div class="arch-label">skewed lamp</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>contact me:</h2>
+            <div class="contact-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">name:</label>
+                        <input type="text" id="name" name="name" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="email">email:</label>
+                        <input type="email" id="email" name="email" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="message">message:</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">send email</button>
+                </form>
+                <div class="contact-info">
+                    <p style="font-style: italic;">linphannah@gmail.com</p>
+                    <p  style="font-style: italic;">san francisco, ca</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal for Art -->
+        <div id="modal" class="modal">
+            <div class="modal-content" style="max-width: 90%; max-height: 90vh">
+                <img id="modalImage" src="" alt="" style="max-width: 100%; max-height: 80vh; object-fit: contain" />
+            </div>
+        </div>
+
+        <!-- Modal for Architecture -->
+        <div id="archModal" class="modal">
+            <div class="modal-content">
+                <button onclick="prevArchImage()" class="nav-arrow nav-arrow-left">‹</button>
+                <button onclick="nextArchImage()" class="nav-arrow nav-arrow-right">›</button>
+                
+                <div style="position: relative">
+                    <img
+                        id="archModalImage"
+                        src=""
+                        alt=""
+                        style="max-width: 100%; max-height: 60vh; object-fit: contain; display: block; margin: 0 auto; cursor: pointer"
+                        onclick="nextArchImage()" />
+                    <div id="imageCounter"></div>
+                </div>
+                <div style="padding: 2rem">
+                    <h3 id="archModalTitle" style="margin-bottom: 1rem; color: #2c3e50"></h3>
+                    <div id="archModalDescription" style="color: #666; line-height: 1.8;"></div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+           // Smooth scrolling for navigation links
+document.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute("href");
+        const targetSection = document.querySelector(targetId);
+
+        // Fade out the ticker
+        const ticker = document.querySelector(".ticker");
+        ticker.style.transition = "opacity 0.5s ease";
+        ticker.style.opacity = "0";
+        setTimeout(() => {
+            ticker.style.display = "none";
+        }, 500);
+
+        // Hide all sections first
+        document.querySelectorAll("#art, #architecture, #contact").forEach((section) => {
+            section.style.display = "none";
+            section.classList.remove("fade-in");
+        });
+
+        // Show the target section with fade-in
+        if (targetSection) {
+            targetSection.style.display = "block";
+            // Force reflow to restart animation
+            void targetSection.offsetWidth;
+            targetSection.classList.add("fade-in");
+            targetSection.scrollIntoView({ behavior: "smooth" });
+        }
+    });
+});
+
+            // Contact form submission
+            document.getElementById("contactForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const name = document.getElementById("name").value;
+                alert("Thank you, " + name + "! Your message has been received.");
+                this.reset();
+            });
+
+            // Show art details
+            function showArtDetails(imageSrc) {
+                document.getElementById("modalImage").src = imageSrc;
+                document.getElementById("modal").style.display = "flex";
+            }
+
+            // Close modal when clicking outside
+            window.addEventListener("click", function (e) {
+                const modal = document.getElementById("modal");
+                const archModal = document.getElementById("archModal");
+                if (e.target === modal) {
+                    modal.style.display = "none";
+                }
+                if (e.target === archModal) {
+                    archModal.style.display = "none";
+                }
+            });
+
+            // Architecture project data
+            const archProjects = {
+                project1: {
+                    title: "woodview lane",
+                    description: "A 24x18 physical model of a client's home and property created at a 1/16 scale.<br><br>2025, third nature studios",
+                    images: ["woodview1.png", "woodview3.png", "woodview4.png"]
+                },
+                project2: {
+                    title: "magnetic thirds",
+                    description: "A 6 x 6 x 6 inch module systematic exploration of spatial relationships within formal cubical boundaries.<br><br>2025, independent project",
+                    images: ["thirdsmod1.png", "thirdsmod2.png", "thirdsmod4.png", "mag1.png", "mag2.png"]
+                },
+                project3: {
+                    title: "sudoku squared",
+                    description: "9 x 9 x 9 inch puzzle that synthesizes John Hejduk's nine-square grid theory with the rules of Sudoku.<br><br>2025, independent project",
+                    images: ["sudokuart2.jpg", "sudokuart1.jpg", "sudokuidea.png", "sudokuaxo1.png", "sudokuaxo2.png"]
+                },
+                project4: {
+                    title: "mini cube",
+                    description: "Cubic model that satisfies 2 inch dimensional constraints and equal extrusions and subtractions.<br><br>2025, independent project",
+                    images: ["minicubehand.PNG", "minicubehand2.PNG", "minicubefaces.png", "minicubeiso2.png"]
+                },
+                project5: {
+                    title: "reed college garden redesign",
+                    description: "Architectural model that depicts the relationship between void and solid matter based off of the painting Planes in Modulated Surface 4 by Lygia Clark.<br><br>2024, In[ARCH], UC Berkeley CED",
+                    images: ["gardenmodel2.jpg", "gardenmodel3.jpg", "reedgardendraw.jpg"]
+                },
+                project6: {
+                    title: "nested figure",
+                    description: "Site plan and structural redesign of Reed College's student garden that focuses on organic circulatory landscape patterns by re-orienting existing pathways and structures.<br><br>2025, intersection: architecture, landscape, sculpture, reed college",
+                    images: ["berkmod4.png", "berkmod3.png", "berkparti.png", "berkiso2.png", "berk2.png", "berk1.png"]
+                },
+                project7: {
+                    title: "skewed lamp",
+                    description: "A wooden sculptural table lamp that consists of 84 cedar planks assembled into different sized cubical modules in layers.<br><br>2024, architectonic structures, reed college",
+                    images: ["lamp3.png", "lamp2.png", "lamp4.png", "lamp5.png"]
+                }
+    
+            };
+
+            let currentProject = null;
+            let currentImageIndex = 0;
+
+            // Show architecture project
+            function showArchProject(projectId) {
+                currentProject = archProjects[projectId];
+                currentImageIndex = 0;
+                updateArchModal();
+                document.getElementById("archModal").style.display = "flex";
+            }
+
+            // Update architecture modal content
+            function updateArchModal() {
+                document.getElementById("archModalImage").src = currentProject.images[currentImageIndex];
+                document.getElementById("archModalTitle").textContent = currentProject.title;
+                document.getElementById("archModalDescription").innerHTML = currentProject.description;
+                document.getElementById("imageCounter").textContent = (currentImageIndex + 1) + " / " + currentProject.images.length;
+            }
+
+            // Navigate to previous image
+            function prevArchImage() {
+                currentImageIndex = (currentImageIndex - 1 + currentProject.images.length) % currentProject.images.length;
+                updateArchModal();
+            }
+
+            // Navigate to next image
+            function nextArchImage() {
+                currentImageIndex = (currentImageIndex + 1) % currentProject.images.length;
+                updateArchModal();
+            }
+        </script>
+    </body>
+</html>
